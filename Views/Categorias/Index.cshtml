@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Categoria>
+
+<h2>Categorías</h2>
+<a asp-action="Create" class="btn btn-dark mb-3">Nueva Categoría</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Nombre</th>
+        <th>Acciones</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.NombreCategoria</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdCategoria" class="btn btn-warning">Editar</a>
+                <a asp-action="Delete" asp-route-id="@item.IdCategoria" class="btn btn-danger">Eliminar</a>
+            </td>
+        </tr>
+    }
+</table>

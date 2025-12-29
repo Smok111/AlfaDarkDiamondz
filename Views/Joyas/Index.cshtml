@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Joya>
+
+<h2>Joyas</h2>
+<a asp-action="Create" class="btn btn-dark mb-3">Nueva Joya</a>
+
+<table class="table table-striped">
+    <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Categoría</th>
+        <th>Acciones</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>S/. @item.Precio</td>
+            <td>@item.Categoria.NombreCategoria</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdJoya" class="btn btn-warning">Editar</a>
+                <a asp-action="Delete" asp-route-id="@item.IdJoya" class="btn btn-danger">Eliminar</a>
+            </td>
+        </tr>
+    }
+</table>
